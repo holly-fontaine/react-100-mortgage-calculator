@@ -1,1 +1,267 @@
-/* Add your custom css here */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-image:
+    linear-gradient(
+      rgba(0, 0, 0, 0.55),
+      rgba(0, 0, 0, 0.65)
+    ),
+    url('/antarctica.png');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  color: #f3f4f6;
+  font-family: 'Manrope', sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 4rem;
+}
+
+/* ---------- Header ---------- */
+
+h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-left: 2rem;
+  margin-bottom: 2.5rem;
+
+  color: #f8f9fb;
+}
+
+/* ---------- Layout ---------- */
+
+.dashboard {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+/* ---------- Cards ---------- */
+
+.calculation-card,
+.results-panel {
+  background-color: rgba(20, 22, 27, 0.72);
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  border-radius: 24px;
+
+  padding: 2rem;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 10px 40px rgba(0,0,0,0.45);
+}
+
+.calculation-card {
+  flex: 1.2;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.results-panel {
+  flex: 1;
+
+  min-height: 300px;
+}
+
+/* ---------- Form ---------- */
+
+label {
+  display: grid;
+
+  grid-template-columns: 140px 1fr;
+
+  align-items: center;
+
+  gap: 2rem;
+
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* ---------- Inputs ---------- */
+
+input,
+select {
+  flex: 1;
+
+  background-color: #111317;
+
+  color: #f3f4f6;
+
+  border: 1px solid #313740;
+  border-radius: 14px;
+
+  padding: 1rem;
+
+  font-size: 1rem;
+
+  transition: border-color 0.2s ease;
+}
+
+/* remove number arrows */
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  appearance: textfield;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #d7dce4;
+}
+
+/* ---------- Buttons ---------- */
+
+button {
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* ---------- Primary Button ---------- */
+
+button.primary {
+  background-color: transparent;
+
+  color: #f3f4f6;
+
+  border: 1px solid #d7dce4;
+  border-radius: 14px;
+
+  padding: 1rem 1.25rem;
+
+  font-size: 1rem;
+  font-weight: 600;
+
+  letter-spacing: 0.3px;
+}
+
+button.primary:hover {
+  background-color: #f3f4f6;
+  color: #111317;
+
+  transform: translateY(-1px);
+}
+
+.calculation-card button.primary {
+  width: 50%;
+  align-self: center;
+
+  margin-top: 0.5rem;
+}
+
+/* ---------- Text Buttons ---------- */
+
+button.text {
+  background: none;
+  border: none;
+
+  padding: 0;
+
+  color: #c9d1db;
+
+  font-size: 0.95rem;
+  font-weight: 500;
+
+  text-decoration: underline;
+}
+
+button.text:hover {
+  color: white;
+}
+
+/* ---------- Hidden Test Output ---------- */
+
+#output {
+  display: none;
+}
+
+/* ---------- Empty State ---------- */
+
+.empty-state {
+  color: #9ea5af;
+
+  line-height: 1.8;
+}
+
+/* ---------- Table ---------- */
+/* ---------- Table ---------- */
+
+.estimates-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.estimates-table th {
+  text-align: center;
+
+  padding-bottom: 0.9rem;
+  padding-right: 1.75rem;
+
+  font-size: 0.82rem;
+  font-weight: 600;
+
+  color: #8f97a3;
+
+  letter-spacing: 0.5px;
+
+  white-space: nowrap;
+}
+
+.estimates-table td {
+  text-align: center;
+
+  padding: 1rem 1.75rem 1rem 0;
+
+  color: #f3f4f6;
+
+  font-size: 0.95rem;
+
+  white-space: nowrap;
+}
+
+/* subtle row separation */
+
+.estimates-table tbody tr {
+  border-top: 1px solid #252a31;
+}
+
+.estimates-table tbody tr:first-child {
+  border-top: none;
+}
+
+/* payment emphasis */
+
+.estimates-table td:nth-child(4) {
+  font-weight: 600;
+}
+
+/* action columns */
+
+.estimates-table td:last-child,
+.estimates-table td:nth-last-child(2) {
+  width: 1%;
+}
